@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Búnker | Oficial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --azul: #0a192f; --dorado: #c5a059; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--azul); color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .card { background: rgba(255,255,255,0.05); padding: 40px; border-radius: 20px; border: 1px solid var(--dorado); text-align: center; width: 320px; }
+        .logo { font-family: 'Orbitron', sans-serif; color: var(--dorado); letter-spacing: 5px; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid var(--dorado); background: black; color: white; box-sizing: border-box; }
+        button { background: var(--dorado); color: var(--azul); border: none; width: 100%; padding: 15px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        #panel { display: none; padding: 20px; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="loginBox">
+        <h1 class="logo">BÚNKER</h1>
+        <p style="font-size: 0.8rem; opacity: 0.7;">ACCESO PRIVADO</p>
+        <input type="password" id="masterPass" placeholder="Contraseña Maestra">
+        <button onclick="entrar()">ENTRAR</button>
+    </div>
+
+    <div id="panel">
+        <h1 class="logo">BÚNKER</h1>
+        <div class="card">
+            <h3>Panel Maestro Activo</h3>
+            <p>Bienvenido, David Borja.</p>
+            <button onclick="location.reload()">CERRAR SESIÓN</button>
+        </div>
+    </div>
+
+    <script>
+        function entrar() {
+            const p = document.getElementById('masterPass').value;
+            // Tu clave maestra
+            if(p === "demden-kisgan-qUgmi1") {
+                document.getElementById('loginBox').style.display = 'none';
+                document.getElementById('panel').style.display = 'block';
+            } else {
+                alert("Clave incorrecta.");
+            }
+        }
+    </script>
+</body>
+</html>
